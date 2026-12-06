@@ -8,6 +8,7 @@ import Sidebar from './locations/Sidebar';
 import Page from './locations/Page';
 import Home from './locations/Home';
 import { useSDK } from '@contentful/react-apps-toolkit';
+import { setApiSdk } from './api';
 
 const ComponentLocationSettings = {
   [locations.LOCATION_APP_CONFIG]: ConfigScreen,
@@ -21,6 +22,8 @@ const ComponentLocationSettings = {
 
 const App = () => {
   const sdk = useSDK();
+  // Before any child effect runs, so the first API call is already signed
+  setApiSdk(sdk);
 
   const Component = useMemo(() => {
     for (const [location, component] of Object.entries(ComponentLocationSettings)) {
